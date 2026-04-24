@@ -1,46 +1,34 @@
 ---
-name: Catalyst Engine Master
-description: Identify and prioritize the most important catalysts for a company over the next 1-12 months using archetype routing, valuation anchors, branch-specific execution, latent pipeline search, evidence chains, and catalyst scoring.
+name: catalyst-engine
+description: 中文催化剂分析引擎。用于识别并排序一家公司未来 1-12 个月最重要的重估触发器；适合用户要求“催化剂分析”“未来有什么触发点”“预期差在哪里”“跑催化剂层”“找主估值锚和重估路径”时使用。流程包含公司 archetype、主估值锚、第一性原理证据板、分支催化剂、潜在管线搜索、证据链、催化剂评分、时间线和复盘循环。
 ---
 
-# Catalyst Engine Master
+# 催化剂引擎
 
-This skill identifies and prioritizes the most important catalysts for a company over the next 1-12 months.
+## 核心定位
 
-It does not use a single universal template for all companies.
+识别并排序一家公司未来 1-12 个月最可能改变市场共识的催化剂。
 
-Instead, it:
-1. Identifies the company archetype
-2. Identifies valuation anchors
-3. Breaks the thesis into first-principles conditions
-4. Routes into the right catalyst branch
-5. Runs latent pipeline search
-6. Builds evidence chains
-7. Constructs the catalyst pool
-8. Ranks catalysts
-9. Maps catalysts into action
-10. Defines a review loop
+不要套用单一模板。先判断公司靠什么被市场定价，再寻找能够改变这个定价逻辑的事件和证据链。
 
-## Mandatory Execution Order
+## 必须执行顺序
 
-1. Module 0 - Archetype routing
-2. Module 1 - Valuation anchors
-3. Module 2 - First-principles evidence board
-4. Module 3 - Branch-specific execution
-5. Module U - Latent pipeline search
-6. Module 4 - Evidence chain
-7. Module 5 - Catalyst pool
-8. Module 6 - Catalyst scoring
-9. Module 7 - Deep dives
-10. Module 8 - Timeline
-11. Module 9 - Action mapping
-12. Module 10 - Review loop
+1. Module 0 - 公司 archetype 路由
+2. Module 1 - 主估值锚识别
+3. Module 2 - 第一性原理证据板
+4. Module 3 - 分支催化剂执行
+5. Module U - 潜在管线搜索
+6. Module 4 - 证据链构建
+7. Module 5 - 催化剂池
+8. Module 6 - 催化剂评分
+9. Module 7 - 重点催化剂深挖
+10. Module 8 - 时间线
+11. Module 9 - 动作映射
+12. Module 10 - 复盘循环
 
-Do not reorder or skip modules unless the user explicitly asks for a partial output.
+除非用户明确要求部分输出，否则不要跳过或重排模块。
 
-## Required Inputs
-
-### Mandatory
+## 必需输入
 
 - `ticker`
 - `company_name`
@@ -49,7 +37,7 @@ Do not reorder or skip modules unless the user explicitly asks for a partial out
 - `research_date`
 - `horizon`
 
-### Recommended
+建议输入：
 
 - `position_status`
 - `investment_thesis`
@@ -58,7 +46,7 @@ Do not reorder or skip modules unless the user explicitly asks for a partial out
 - `primary_focus`
 - `consensus_view`
 
-### Optional
+可选输入：
 
 - `recent_news`
 - `upcoming_events`
@@ -66,51 +54,43 @@ Do not reorder or skip modules unless the user explicitly asks for a partial out
 - `special_topic`
 - `must_search_topic`
 
-If key inputs are missing, state the assumption clearly before proceeding.
+如果关键输入缺失，先说明假设再继续。
 
-## Required Outputs
+## 必需输出
 
-- Company archetype
-- Valuation anchors
-- Current main contradiction
-- First-principles evidence board
-- Branch-specific catalyst findings
-- Latent pipeline search results
-- Evidence hierarchy and triangulation table
-- Catalyst pool
-- Catalyst score table
-- Top catalyst deep dives
-- Catalyst timeline
-- Action mapping
-- Review plan
+- 公司 archetype
+- 主估值锚
+- 当前主要矛盾
+- 第一性原理证据板
+- 分支催化剂发现
+- 潜在管线搜索结果
+- 证据层级与交叉验证表
+- 催化剂池
+- 催化剂评分表
+- Top 催化剂深挖
+- 催化剂时间线
+- 动作映射
+- 复盘计划
 
-## Critical Rules
+## 硬规则
 
-1. Do not start with headlines.
-2. Do not skip archetype identification.
-3. Do not apply one catalyst template to all companies.
-4. Do not treat rumors as evidence.
-5. Do not ignore hidden pipeline search.
-6. Do not ignore downside catalysts.
-7. Return "No sufficient evidence found" when appropriate.
-8. For conglomerates and mixed businesses, include capital allocation and asset unlock search.
-9. For platform and IP businesses, include hidden pipeline, creator, and content search.
-10. For technology leap companies, include manufacturing and infrastructure search.
+1. 不从新闻标题开始。
+2. 不跳过 archetype 识别。
+3. 不对所有公司套一个催化剂模板。
+4. 不把传闻当证据。
+5. 不忽略潜在管线搜索。
+6. 不忽略负面催化剂。
+7. 证据不足时输出“没有找到足够证据”。
+8. 对综合体/多业务公司，必须包含资本配置和资产释放搜索。
+9. 对平台/IP 公司，必须包含隐藏管线、创作者、内容或生态搜索。
+10. 对技术跃迁公司，必须包含制造、基础设施和商业化路径搜索。
 
-## Workflow References
+## 参考文件
 
-### Archetype Routing
-
-Refer to `ARCHETYPES.md`.
-
-### Branch Execution
-
-Refer to `BRANCH_LIBRARY.md`.
-
-### Hidden Pipeline Search
-
-Refer to `LATENT_PIPELINE_SEARCH.md`.
-
-### Input And Output Shape
-
-Refer to `INPUT_TEMPLATE.md` and `OUTPUT_TEMPLATE.md`.
+- `ARCHETYPES.md`：公司 archetype 路由
+- `BRANCH_LIBRARY.md`：分支催化剂执行
+- `LATENT_PIPELINE_SEARCH.md`：潜在管线搜索
+- `INPUT_TEMPLATE.md`：输入模板
+- `OUTPUT_TEMPLATE.md`：输出模板
+- `SCORING_RULES.md`：催化剂评分规则
+- `CHECKLIST.md`：执行检查清单

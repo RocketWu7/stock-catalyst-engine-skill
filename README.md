@@ -1,97 +1,137 @@
-# Catalyst Engine
+# Stock Engine Skills
 
-A branch-routed catalyst research skill for different company archetypes.
+中文股票研究与决策 Codex Skills。
 
-## 中文简介
+这个仓库最初是 `Catalyst Engine`，现在升级为三引擎结构：
 
-`Catalyst Engine` 是一个用于公司催化剂研究的结构化 skill。
+```text
+stock-research-engine
+  -> 前四层研究总控，输出 Research Card 和调用审计
 
-它的核心目标不是用一套固定模板分析所有公司，而是先判断公司属于什么类型，再进入对应的研究分支，最后把潜在催化剂识别、验证、排序，并映射成可执行的研究动作。
+catalyst-engine
+  -> 催化剂层，识别未来 1-12 个月重估触发器
 
-它特别适合这些场景：
+stock-decision-engine
+  -> 决策层，把 Research Card 转成 Decision Card
+```
 
-- 单一股票的未来 1-12 个月催化剂梳理
-- 财报前后的催化剂盘点
-- 多季度重估逻辑拆解
-- 隐藏产品管线、内容储备、资产释放、资本运作等非显性催化剂挖掘
-- 上行与下行催化剂的同时追踪
+仓库根目录仍保留 `catalyst-engine` 的 skill 文件，方便继续把本仓库当作单一催化剂 skill 使用。完整三引擎版本在 `skills/` 目录。
 
-这个 skill 的基本思路是：
+## 框架结构
 
-1. 先识别公司原型
-2. 再找估值锚点
-3. 用第一性原理拆解关键矛盾
-4. 进入对应分支做催化剂搜索
-5. 补做隐藏管线搜索
-6. 建立证据链
-7. 构建催化剂池并评分
-8. 输出时间线、行动映射和复盘计划
+```text
+股票研究系统
+├─ 股票研究引擎 stock-research-engine
+│  ├─ 数据层：抓事实
+│  ├─ 分析层：形成结构化判断
+│  ├─ 图表层：判断市场位置
+│  └─ 催化剂层：寻找重估触发器
+│
+├─ 催化剂引擎 catalyst-engine
+│  └─ 被研究引擎调用，也可单独分析催化剂
+│
+└─ 股票决策引擎 stock-decision-engine
+   ├─ 机会评级
+   ├─ 确定性 x 赔率
+   ├─ 仓位设计
+   ├─ 组合约束
+   ├─ 第三方复审
+   ├─ 压力测试
+   └─ 执行与复盘归因
+```
 
-## What this is
-Catalyst Engine is a structured investment research skill designed to identify, validate, rank, and monitor catalysts across different types of companies.
+## 推荐使用流程
 
-It does **not** assume all companies should be analyzed with the same catalyst template.
+```text
+用户：给蔚来做深度调研
+        ↓
+stock-research-engine
+        ↓
+Research Card + 插件/skill 调用审计
+        ↓
+用户：进入决策层
+        ↓
+stock-decision-engine
+        ↓
+Decision Card
+```
 
-Instead, it works in this order:
+## Skills
 
-1. Identify the company archetype
-2. Identify valuation anchors
-3. Break down the thesis using first principles
-4. Route into the appropriate catalyst branch
-5. Run latent pipeline search
-6. Build evidence chains
-7. Construct the catalyst pool
-8. Rank catalysts
-9. Map them into actions
-10. Review after the event
+### `stock-research-engine`
 
-## Why it exists
-Different companies re-rate for different reasons.
+前四层中文股票研究总控。
 
-- Tesla-like companies: technology leap, manufacturing ramp, infrastructure, deployment
-- Pop Mart-like companies: creator pipeline, IP bench, content expansion, collaborations
-- Alibaba-like companies: AI/cloud monetization, capital allocation, asset unlock, platform economics
-- Biotech companies: clinical data, approvals, BD
-- Cyclicals: pricing, inventory, supply cuts, policy
-- Consumer brands: hero products, channels, overseas expansion, marketing bursts
+输出：
 
-This skill is built to reflect that reality.
+- 插件/skill 调用审计
+- 数据层事实
+- 分析层判断
+- 图表层位置
+- 催化剂层证据链
+- Research Card
 
-## Core design principles
-- First principles before headlines
-- Evidence before narrative
-- Archetype before catalyst
-- Hidden pipeline search is mandatory
-- "No sufficient evidence found" is a valid output
-- Always include downside catalysts
+### `catalyst-engine`
 
-## Repository structure
-- `SKILL.md`: master orchestration file
-- `ARCHETYPES.md`: company-type routing rules
-- `BRANCH_LIBRARY.md`: branch-specific catalyst logic
-- `LATENT_PIPELINE_SEARCH.md`: hidden pipeline search rules
-- `MODULES/`: individual modules
-- `BRANCHES/`: archetype-specific branch execution templates
-- `EXAMPLES/`: sample case studies
+中文催化剂分析引擎。
 
-## Typical use cases
-- Single-stock catalyst workup
-- Pre-earnings catalyst mapping
-- Multi-quarter rerating analysis
-- Hidden pipeline / pre-announcement signal mining
-- Downside catalyst tracking
+输出：
 
-## Outputs
-The skill produces:
-- valuation anchors
-- first-principles evidence boards
-- explicit catalysts
-- latent pipeline findings
-- evidence chain grading
-- catalyst scorecards
-- timeline
-- action map
-- review log
+- 公司 archetype
+- 主估值锚
+- 第一性原理证据板
+- 催化剂池
+- 证据链
+- 催化剂评分
+- 时间线
+- 复盘计划
 
-## Status
-Framework complete. Users are expected to customize branch weights and archetype definitions to fit their own style.
+### `stock-decision-engine`
+
+中文股票决策引擎。
+
+输出：
+
+- 机会评级
+- 确定性 x 赔率
+- 决策分档
+- 单标的仓位设计
+- 组合约束
+- 硬性否决
+- 第三方复审
+- 压力测试
+- 执行与复盘归因
+- Decision Card
+
+## 本地安装
+
+安装完整三引擎：
+
+```powershell
+$skillRoot = "$env:USERPROFILE\.codex\skills"
+Copy-Item -Recurse -Force .\skills\stock-research-engine $skillRoot
+Copy-Item -Recurse -Force .\skills\catalyst-engine $skillRoot
+Copy-Item -Recurse -Force .\skills\stock-decision-engine $skillRoot
+```
+
+只安装催化剂引擎：
+
+```powershell
+Copy-Item -Recurse -Force . $env:USERPROFILE\.codex\skills\catalyst-engine
+```
+
+## Web 端迁移
+
+这些 skills 当前是本地 Codex skills，不会自动同步到 ChatGPT 网页端。
+
+迁移方式：
+
+1. ChatGPT Project：上传 `SKILL.md` 和 `references/`，把框架作为项目知识。
+2. Custom GPT：把三个 skill 的主流程放进 Instructions，把 references 作为 Knowledge。
+3. API/Web App：把三个引擎做成后端 orchestrator，再接金融数据、图表、新闻和组合计算 API。
+
+## 注意
+
+- 技术目录名保持英文 hyphen-case，便于 Codex 发现和校验。
+- 对外显示名已在 `agents/openai.yaml` 中中文化。
+- `stock-decision-engine` 不替代投资判断，只做纪律化决策框架与风险约束。

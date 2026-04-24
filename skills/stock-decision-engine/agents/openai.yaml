@@ -1,0 +1,4 @@
+interface:
+  display_name: "股票决策引擎"
+  short_description: "把股票研究转成可复盘决策卡并加入组合约束风险复审流程"
+  default_prompt: "使用 $stock-decision-engine，把已有股票 Research Card 转成中文 Decision Card，包含机会评级、仓位设计、组合约束、第三方复审、压力测试和复盘归因。"
